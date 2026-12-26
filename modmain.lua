@@ -59,6 +59,9 @@ function Map:CanDeploySandbagAtPoint(pt, inst, ...)
     return _CanDeploySandbagAtPoint(self, pt, inst, ...)
 end
 
+-- Restore shelf-specific interaction actions.
+modimport("tap_init/tap_shelf_actions")
+
 -- Legacy save compatibility: register old kyno_ prefab names as aliases.
 -- Only registers names that aren't already claimed by another mod (e.g. Heap of Foods).
 modimport("tap_init/tap_legacy_map")

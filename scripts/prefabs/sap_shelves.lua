@@ -155,11 +155,9 @@ local function SpawnChildren(inst)
             local object = SpawnPrefab("sap_shelves_slot")
 
             if inst.swp_img_list and object.components.inventoryitem and object.components.shelfer then
-                object.components.inventoryitem:PutOnShelf(inst, inst.swp_img_list[i])
                 object.components.shelfer:SetShelf(inst, inst.swp_img_list[i])            
             else 
                 if object.components.inventoryitem and object.components.shelfer then
-					object.components.inventoryitem:PutOnShelf(inst, "SWAP_img"..i)
 					object.components.shelfer:SetShelf(inst, "SWAP_img"..i)  
                 end
             end
