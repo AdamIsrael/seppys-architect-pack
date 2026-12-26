@@ -29,8 +29,8 @@ end
 
 function Shelfer:LoadPostPass(newents, data)
     if data.shelf and newents[data.shelf] then
-        self.shelf = newents[data.shelf].entity
-	    self:SetArt()
+        self:SetShelf(newents[data.shelf].entity, self.slot)
+        self:SetArt()
     end
 end
 
@@ -44,7 +44,7 @@ end
 function Shelfer:Enable()
     self.enabled = true
 	if self.inst.components.inventoryitem then
-    self.inst.components.inventoryitem.canbepickedup = true
+    self.inst.components.inventoryitem.canbepickedup = false
 	end
 end
 
@@ -58,6 +58,16 @@ end
 function Shelfer:SetShelf(shelf, slot)
     self.shelf = shelf
     self.slot = slot
+    if shelf and shelf:IsValid() and slot then
+        self.inst.Transform:SetPosition(shelf.Transform:GetWorldPosition())
+        -- Use the existing shelf animation symbol to align its invisible click target.
+        if not self.inst.Follower then
+            self.inst.entity:AddFollower()
+        end
+        self.inst.Follower:FollowSymbol(shelf.GUID, slot, 10, 0, 0.6)
+        self.inst:AddTag("bookshelfed")
+        self.inst:AddTag("sap_shelf_ready")
+    end
 end
 
 function Shelfer:GetGift()
@@ -65,6 +75,7 @@ function Shelfer:GetGift()
 end
 
 function Shelfer:GiveGift()
+    self.inst:RemoveTag("sap_shelf_occupied")
     self.inst.components.inventoryitem.canbepickedup = false
 	if self.shelf ~= nil then
 		self.shelf.SetImageFromName(self.shelf, nil, self.slot)
@@ -76,6 +87,9 @@ function Shelfer:GiveGift()
 end
 
 function Shelfer:CanAccept(item , giver)
+    if not (self.shelf and self.shelf:IsValid() and self.slot and item and item:IsValid()) then
+        return false
+    end
     local frozen = false
     if  self.inst.components.freezable and self.inst.components.freezable:IsFrozen() then
         frozen = true        
@@ -93,6 +107,15 @@ end
 
 function Shelfer:SetArt()
     local item = self.inst.components.pocket:GetItem("shelfitem")
+    if item then
+        self.inst:AddTag("sap_shelf_occupied")
+    else
+        self.inst:RemoveTag("sap_shelf_occupied")
+    end
+    if self.inst.components.inventoryitem then
+        self.inst.components.inventoryitem.canbepickedup = false
+    end
+    if not (self.shelf and self.shelf:IsValid() and self.slot) then return end
 	
     if item then
         self.shelf.SetImage(self.shelf, item, self.slot)
@@ -128,7 +151,7 @@ function Shelfer:AcceptGift(giver, item)
 
         if self.shelf and self.slot then
             self.inst.components.pocket:GiveItem("shelfitem", item)  
-            self.inst.components.inventoryitem.canbepickedup = true
+            self.inst.components.inventoryitem.canbepickedup = false
             self:SetArt()
         end
 

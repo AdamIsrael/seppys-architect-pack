@@ -29,6 +29,7 @@ local function common()
 
     inst.entity:AddTransform()
     inst.entity:AddAnimState()
+    inst.entity:AddFollower()
 	inst.entity:AddNetwork()
 
     inst.AnimState:SetBuild("shelf_slot")

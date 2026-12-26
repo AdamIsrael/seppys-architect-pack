@@ -674,8 +674,8 @@ PrefabFiles = {
 	-- "sap_dummytarget",
 	-- "sap_legacytwiggy", -- Currently bugged. for reference only.
 	-- "sap_ox_flute",
-	-- "sap_shelves",
-	-- "sap_shelves_slots",
+	"sap_shelves",
+	"sap_shelves_slots",
 	-- "sap_telebrella",
     "sap_statuestonebroodling",
 	"sap_vault_chandelier",
